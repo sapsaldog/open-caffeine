@@ -107,6 +107,7 @@ adding one forces a conscious choice: test it, or extract its logic and list the
 
 - [ ] Start for 5 min → countdown begins at 5:00 next to icon.
 - [ ] After 5 min, icon reverts and sleep works again.
+- [ ] With the countdown hidden, the menu-bar icon is outlined while idle and filled while a session runs.
 - [ ] Forever → still awake after 30 min idle.
 - [ ] Forever + "Keep the screen on" ON (default) → screen stays on past the display-sleep timer.
 - [ ] "Keep the screen on" OFF → display may sleep, but the Mac stays awake.

@@ -35,7 +35,7 @@ struct GeneralSettingsView: View {
                 SettingsGroup {
                     SettingsRow(
                         "Menu bar icon",
-                        subtitle: "The coffee cup shown in the menu bar.",
+                        subtitle: "Outlined when idle, filled while your Mac is kept awake.",
                         first: true
                     ) {
                         CoffeeGlyphPicker(selection: appearanceBinding)

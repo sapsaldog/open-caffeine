@@ -3,11 +3,14 @@ import SwiftUI
 /// The three monochrome menu-bar coffee glyphs (Coffee Type 1/2/3 = mug /
 /// to-go / cup & saucer), ported from the design's glyph sheet. Drawn with a
 /// `Canvas` (fills + strokes), rendered to a template image for the status item
-/// and shown in the picker. View shell — excluded from the coverage gate.
+/// and shown in the picker. While a session runs the cup is full and steaming;
+/// while idle it is outlined, without steam, so the state reads at a glance
+/// even with the countdown hidden. View shell — excluded from the coverage gate.
 struct CoffeeGlyph: View {
     let type: MenuBarIconStyle
     var color: Color = .primary
     var zoom: CGFloat = 1.0
+    var isActive = true
 
     var body: some View {
         Canvas { context, size in
@@ -31,6 +34,15 @@ struct CoffeeGlyph: View {
         )
     }
 
+    /// The cup itself: filled while active, outlined while idle.
+    private func drawVessel(_ context: GraphicsContext, _ path: Path, _ scale: CGFloat) {
+        if isActive {
+            context.fill(path, with: .color(color))
+        } else {
+            stroke(context, path, 1.4, scale)
+        }
+    }
+
     private func drawMug(_ context: GraphicsContext, _ scale: CGFloat) {
         func point(_ unitX: CGFloat, _ unitY: CGFloat) -> CGPoint { CGPoint(x: unitX * scale, y: unitY * scale) }
         var body = Path()
@@ -40,7 +52,7 @@ struct CoffeeGlyph: View {
         body.addQuadCurve(to: point(8.0, 16.4), control: point(12.4, 16.4))
         body.addQuadCurve(to: point(3.6, 12.0), control: point(3.6, 16.4))
         body.closeSubpath()
-        context.fill(body, with: .color(color))
+        drawVessel(context, body, scale)
 
         var handle = Path()
         handle.move(to: point(12.4, 8.6))
@@ -49,6 +61,7 @@ struct CoffeeGlyph: View {
         handle.addLine(to: point(12.4, 13.2))
         stroke(context, handle, 1.5, scale)
 
+        guard isActive else { return }
         var steam = Path()
         for originX in [CGFloat(5.6), 8.0, 10.4] {
             steam.move(to: point(originX, 5.4))
@@ -75,11 +88,12 @@ struct CoffeeGlyph: View {
         body.addLine(to: point(7.9, 17.3))
         body.addQuadCurve(to: point(7, 16.5), control: point(7, 17.3))
         body.closeSubpath()
-        context.fill(body, with: .color(color))
+        drawVessel(context, body, scale)
 
         let tabRect = CGRect(x: 8.4 * scale, y: 4.6 * scale, width: 3.2 * scale, height: 1.8 * scale)
         context.fill(Path(roundedRect: tabRect, cornerRadius: 0.9 * scale), with: .color(color))
 
+        guard isActive else { return }
         var steam = Path()
         steam.move(to: point(7.4, 3.6))
         steam.addQuadCurve(to: point(7.4, 2.0), control: point(6.6, 2.8))
@@ -97,7 +111,7 @@ struct CoffeeGlyph: View {
         cup.addQuadCurve(to: point(8.2, 13.8), control: point(12.0, 13.8))
         cup.addQuadCurve(to: point(4.4, 10.0), control: point(4.4, 13.8))
         cup.closeSubpath()
-        context.fill(cup, with: .color(color))
+        drawVessel(context, cup, scale)
 
         let saucerRect = CGRect(x: 3.2 * scale, y: 15.0 * scale, width: 12.6 * scale, height: 1.5 * scale)
         context.fill(Path(roundedRect: saucerRect, cornerRadius: 0.75 * scale), with: .color(color))
@@ -109,6 +123,7 @@ struct CoffeeGlyph: View {
         handle.addLine(to: point(12.0, 11.8))
         stroke(context, handle, 1.4, scale)
 
+        guard isActive else { return }
         var steam = Path()
         steam.move(to: point(6.6, 5.6))
         steam.addQuadCurve(to: point(6.6, 3.6), control: point(5.7, 4.6))
@@ -121,9 +136,10 @@ struct CoffeeGlyph: View {
 /// Renders a coffee glyph to a template `NSImage` for the menu-bar status item.
 @MainActor
 enum CoffeeGlyphRenderer {
-    static func image(_ type: MenuBarIconStyle, pointSize: CGFloat = 18) -> NSImage {
+    static func image(_ type: MenuBarIconStyle, isActive: Bool, pointSize: CGFloat = 18) -> NSImage {
         let renderer = ImageRenderer(
-            content: CoffeeGlyph(type: type, color: .black, zoom: 1.18).frame(width: pointSize, height: pointSize)
+            content: CoffeeGlyph(type: type, color: .black, zoom: 1.18, isActive: isActive)
+                .frame(width: pointSize, height: pointSize)
         )
         renderer.scale = 2
         let image = renderer.nsImage ?? NSImage()

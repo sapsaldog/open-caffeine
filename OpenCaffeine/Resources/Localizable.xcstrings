@@ -861,6 +861,28 @@
         }
       }
     },
+    "Open Caffeine — keeping your Mac awake" : {
+      "comment" : "Menu bar icon tooltip and VoiceOver label while a session runs",
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Caffeine — Mac не засинає"
+          }
+        }
+      }
+    },
+    "Open Caffeine — your Mac can sleep" : {
+      "comment" : "Menu bar icon tooltip and VoiceOver label when no session runs",
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Caffeine — Mac може перейти в режим сну"
+          }
+        }
+      }
+    },
     "Optional" : {
       "localizations" : {
         "uk" : {
@@ -887,6 +909,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Необов’язково — щоб ми могли відповісти."
+          }
+        }
+      }
+    },
+    "Outlined when idle, filled while your Mac is kept awake." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контурна, коли неактивно, і залита, поки Mac не засинає."
           }
         }
       }
@@ -1239,16 +1271,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Схоже, це недійсна електронна адреса."
-          }
-        }
-      }
-    },
-    "The coffee cup shown in the menu bar." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Чашка кави, що відображається в смузі меню."
           }
         }
       }

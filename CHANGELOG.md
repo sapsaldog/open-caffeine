@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Ukrainian localization. The app follows the macOS language setting (System
   Settings → General → Language & Region).
+- The menu-bar icon has a tooltip and a VoiceOver label that say whether a
+  session is running.
+
+### Changed
+- The menu-bar icon shows whether a session is running again, also with the
+  countdown hidden: the coffee glyph is outlined and without steam while idle,
+  and full and steaming while the Mac is kept awake.
 
 ## [1.1.0] - 2026-11-25
 
