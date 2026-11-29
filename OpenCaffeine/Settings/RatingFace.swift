@@ -94,6 +94,7 @@ struct FaceRatingRow: View {
                 Button { onSelect(value) } label: {
                     RatingFace(value: value, isSelected: selection == value)
                 }
+                .contentShape(.focusEffect, Circle())
                 .buttonStyle(.plain)
             }
         }

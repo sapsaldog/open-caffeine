@@ -20,6 +20,10 @@ final class PreferencesWindowController {
         self.window = window
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+        // With "Keyboard navigation" on, the window focuses its first control (the
+        // General row) as it opens, so a focus ring shows before any key is
+        // pressed. Open with nothing focused; the first Tab still lands there.
+        window.makeFirstResponder(nil)
     }
 
     private func makeWindow() -> NSWindow {

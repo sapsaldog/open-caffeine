@@ -140,5 +140,6 @@ private struct NavRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .contentShape(.focusEffect, RoundedRectangle(cornerRadius: 7))  // focus ring matches the selection
     }
 }

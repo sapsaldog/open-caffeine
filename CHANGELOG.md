@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Preferences window opens tall enough that the General and Duration &
   Battery pages no longer scroll, and it can now be resized vertically (pages
   scroll only when it is made shorter).
+- With Keyboard navigation turned on, the Preferences window no longer opens
+  with a focus ring around the first sidebar row, and focus rings follow the
+  rounded shape of sidebar rows, switches, segmented controls, and rating faces.
 
 ## [1.1.0] - 2026-11-25
 

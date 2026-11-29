@@ -112,7 +112,9 @@ struct FeedbackSettingsView: View {
                                 Image(systemName: "xmark.circle.fill")
                                     .foregroundStyle(.white, .black.opacity(0.5))
                             }
-                            .buttonStyle(.plain).padding(2)
+                            .buttonStyle(.plain)
+                            .contentShape(.focusEffect, Circle())
+                            .padding(2)
                         }
                 }
             }
