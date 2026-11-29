@@ -26,6 +26,9 @@ final class PreferencesWindowController {
         let hosting = NSHostingController(
             rootView: PreferencesScene(onDockVisibilityChange: onDockVisibilityChange)
         )
+        // The window takes the scene's min/max size (fixed width, resizable
+        // height) but opens at its default height rather than the minimum.
+        hosting.sizingOptions = [.minSize, .maxSize]
         let window = NSWindow(contentViewController: hosting)
         window.title = "Preferences"
         window.styleMask = [.titled, .closable, .fullSizeContentView]
@@ -33,6 +36,16 @@ final class PreferencesWindowController {
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
+        // Resizable vertically; the scene fixes the width. It lays out below the
+        // title bar's safe area, so the window is that much taller than the
+        // scene's default height.
+        window.styleMask.insert(.resizable)
+        window.layoutIfNeeded()
+        let titleBarHeight = window.frame.height - window.contentLayoutRect.height
+        window.setContentSize(NSSize(
+            width: PreferencesScene.width,
+            height: PreferencesScene.defaultHeight + titleBarHeight
+        ))
         window.center()
         return window
     }

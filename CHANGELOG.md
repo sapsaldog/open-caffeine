@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The Preferences window opens tall enough that the General and Duration &
+  Battery pages no longer scroll, and it can now be resized vertically (pages
+  scroll only when it is made shorter).
+
 ## [1.1.0] - 2026-11-25
 
 ### Added
