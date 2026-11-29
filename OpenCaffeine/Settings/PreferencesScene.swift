@@ -24,13 +24,22 @@ struct PreferencesScene: View {
 
     private let topBar: CGFloat = 52
 
+    /// Layout size below the title bar. The width is fixed. At the default height
+    /// no page but the feedback form scrolls, in English and in the longer
+    /// Ukrainian; the window can be made taller, or shorter down to `minHeight`,
+    /// and pages scroll once they no longer fit.
+    static let width: CGFloat = 720
+    static let defaultHeight: CGFloat = 560
+    static let minHeight: CGFloat = 400
+
     var body: some View {
         HStack(spacing: 0) {
             sidebar
             Divider()
             detail
         }
-        .frame(width: 720, height: 500)
+        .frame(width: Self.width)
+        .frame(minHeight: Self.minHeight, maxHeight: .infinity)
     }
 
     // MARK: Sidebar
@@ -131,5 +140,6 @@ private struct NavRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .contentShape(.focusEffect, RoundedRectangle(cornerRadius: 7))  // focus ring matches the selection
     }
 }

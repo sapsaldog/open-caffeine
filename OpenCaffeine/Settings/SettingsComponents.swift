@@ -129,6 +129,7 @@ struct MacSwitch: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .contentShape(.focusEffect, Capsule())
         // Focusable so keyboard users can Tab to it in Settings (the menu-bar panel
         // never becomes key, so it never shows focus there). VoiceOver sees a real
         // labeled switch with an on/off value rather than an unnamed button.
@@ -177,6 +178,7 @@ struct MacSegmentedControl<Value: Hashable, Segment: View>: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .contentShape(.focusEffect, RoundedRectangle(cornerRadius: 6))
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
