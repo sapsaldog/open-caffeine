@@ -14,6 +14,19 @@ enum MenuBarIconModel {
         return " " + CountdownFormatter.string(remaining: remaining, hideSeconds: hideSeconds)
     }
 
+    /// Tooltip and VoiceOver label of the status item: the session state in words.
+    static func accessibilityLabel(isActive: Bool) -> String {
+        isActive
+            ? String(
+                localized: "Open Caffeine — keeping your Mac awake",
+                comment: "Menu bar icon tooltip and VoiceOver label while a session runs"
+            )
+            : String(
+                localized: "Open Caffeine — your Mac can sleep",
+                comment: "Menu bar icon tooltip and VoiceOver label when no session runs"
+            )
+    }
+
     /// When the title should refresh: first after `delay`, then every `interval`.
     struct RefreshSchedule: Equatable {
         let delay: TimeInterval

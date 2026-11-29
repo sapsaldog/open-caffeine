@@ -2,6 +2,11 @@
 import XCTest
 
 final class MenuBarIconModelTests: XCTestCase {
+    func testAccessibilityLabelDescribesTheSessionState() {
+        XCTAssertEqual(MenuBarIconModel.accessibilityLabel(isActive: true), "Open Caffeine — keeping your Mac awake")
+        XCTAssertEqual(MenuBarIconModel.accessibilityLabel(isActive: false), "Open Caffeine — your Mac can sleep")
+    }
+
     func testTitleEmptyWhenInactive() {
         XCTAssertEqual(
             MenuBarIconModel.title(isActive: false, showCountdown: true, hideSeconds: false, remaining: 300),

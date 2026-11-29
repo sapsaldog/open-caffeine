@@ -67,8 +67,16 @@ final class MenuBarController: NSObject {
         updateMenuBarImage()
     }
 
+    /// Outlined glyph while idle, full and steaming while a session runs (see
+    /// `CoffeeGlyph.isActive`), with the state in words for the tooltip and
+    /// VoiceOver.
     private func updateMenuBarImage() {
-        statusItem.button?.image = CoffeeGlyphRenderer.image(settings.iconStyle)
+        guard let button = statusItem.button else { return }
+        let isActive = session.state.isActive
+        button.image = CoffeeGlyphRenderer.image(settings.iconStyle, isActive: isActive)
+        let label = MenuBarIconModel.accessibilityLabel(isActive: isActive)
+        button.toolTip = label
+        button.setAccessibilityLabel(label)
     }
 
     func closePanel() {
@@ -84,6 +92,7 @@ final class MenuBarController: NSObject {
         session.$state
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
+                self?.updateMenuBarImage()
                 self?.refreshIcon()
                 self?.scheduleTickIfNeeded()
             }
